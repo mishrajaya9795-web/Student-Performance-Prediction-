@@ -1,4 +1,4 @@
-
+import os
 import tkinter as tk
 from tkinter import messagebox
 import pandas as pd
@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression, LinearRegression
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import accuracy_score, confusion_matrix, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
-
+BASE=os.path.dirname(os.path.abspath(__file__))
 # ─── COLORS (ye sab config.py mein jayega) ────────────────
 BG, CARD, ACC  = "#0f172a", "#1e293b", "#38bdf8"
 CARD2          = "#263348"
@@ -42,12 +42,12 @@ def clean_data(df):
     for col in df.select_dtypes(include='object').columns:
         df[col] = df[col].str.strip()
     df.reset_index(drop=True, inplace=True)
-    df.to_csv("cleaned_student_data.csv", index=False)
+    df.to_csv(os.path.join(BASE,"cleaned_student_data.csv"), index=False)
     print(f"✅ Cleaning done: {original_shape[0]} → {df.shape[0]} rows")
     return df
 
 # CSV load+ clean
-raw_data = pd.read_csv("student_Performance.csv")
+raw_data = pd.read_csv(os.path.join(BASE,"student_Performance.csv"))
 data     = clean_data(raw_data.copy())
 
 # overall_score and create Performance column
@@ -214,8 +214,8 @@ def topper():
 
 # ── Chart 6: Data Cleaning Before vs After ────────────────
 def data_cleaning_report():
-    raw = pd.read_csv("student_Performance.csv")
-    clean = pd.read_csv("cleaned_student_data.csv")
+    raw = pd.read_csv(os.path.join(BASE,"student_Performance.csv"))
+    clean = pd.read_csv(os.path.join(BASE,"cleaned_student_data.csv"))
     cats = ['Total Rows','Missing Values','Duplicates']
     rv = [len(raw), int(raw.isnull().sum().sum()), int(raw.duplicated().sum())]
     cv = [len(clean), int(clean.isnull().sum().sum()), int(clean.duplicated().sum())]
